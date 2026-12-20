@@ -4,45 +4,192 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مؤمنون | مرجع معارف اسلامی</title>
-<meta name="description" content="مؤمنون؛ مرجع یکپارچهٔ معارف اسلامی. دسترسی سریع به سایت‌های اصول عقاید، حضرت محمد (ص)، مفاتیح الحیاه و بخش‌های دیگر.">
+<meta name="description" content="مؤمنون؛ مرجع یکپارچهٔ معارف اسلامی. دسترسی سریع به بخش‌های اصول عقاید، حضرت محمد (ص)، مفاتیح الحیاه و بخش‌های دیگر.">
 <meta name="theme-color" content="#0a3d32">
-<meta property="og:title" content="مؤمنون | مرجع معارف اسلامی">
-<meta property="og:description" content="مجموعه‌ای یکپارچه از سایت‌های معارف اسلامی">
-<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{
+  --emerald-950:#062821;
+  --emerald-900:#0a3d32;--emerald-800:#0d5c4a;--emerald-600:#12876c;
+  --emerald-100:#e3f2ec;--gold:#c9a84c;--gold-light:#e6cf8a;--gold-pale:#fbf5e4;
+  --cream:#f7f4ec;--paper:#fffdf8;--ink:#1c2b28;--muted:#566660;
+  --line:rgba(13,92,74,.1);
+  --shadow:0 6px 24px rgba(10,61,50,.06);
+  --shadow-hover:0 18px 44px rgba(10,61,50,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',Tahoma,sans-serif;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%,rgba(13,92,74,.07),transparent 60%),
+    radial-gradient(ellipse 40% 35% at 88% 12%,rgba(201,168,76,.08),transparent 60%),
+    var(--cream);
+  color:var(--ink);line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+::selection{background:rgba(201,168,76,.35)}
+
+/* نوار بالا */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(247,244,236,.86);
+  backdrop-filter:blur(14px) saturate(160%);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid var(--line);
+  box-shadow:0 4px 18px rgba(10,61,50,.04);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:66px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--emerald-900);text-decoration:none;font-size:1.12rem}
+.brand .dot{width:10px;height:10px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 3px rgba(201,168,76,.22),0 0 12px rgba(201,168,76,.5)}
+.brand .brand-sub{font-size:.72rem;font-weight:500;color:var(--muted);margin-right:4px}
+.nav nav{display:flex;gap:22px}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;position:relative;padding:4px 0;transition:color .2s}
+.nav nav a:hover,.nav nav a:focus-visible{color:var(--emerald-800)}
+.nav nav a::after{content:"";position:absolute;bottom:-2px;right:50%;transform:translateX(50%);width:0;height:2px;background:var(--gold);border-radius:2px;transition:width .25s}
+.nav nav a:hover::after,.nav nav a:focus-visible::after{width:100%}
+.nav nav a:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:4px}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;width:42px;height:42px;color:var(--emerald-900);border-radius:10px}
+.nav-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.nav-toggle .bar{display:block;width:22px;height:2px;background:currentColor;position:relative;border-radius:2px;transition:background .2s}
+.nav-toggle .bar::before,.nav-toggle .bar::after{content:"";position:absolute;left:0;width:22px;height:2px;background:currentColor;border-radius:2px;transition:transform .25s,top .25s}
+.nav-toggle .bar::before{top:-7px}
+.nav-toggle .bar::after{top:7px}
+
+/* قهرمان */
+.hero{position:relative;padding:82px 0 92px;text-align:center;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%230d5c4a' stroke-width='0.6'%3E%3Cpath d='M40 0V80M0 40H80M20 20L60 60M60 20L20 60'/%3E%3Ccircle cx='40' cy='40' r='15'/%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3C/g%3E%3C/svg%3E");
+}
+.hero::after{
+  content:"";position:absolute;top:45%;right:50%;transform:translate(50%,-50%);
+  width:620px;height:620px;pointer-events:none;filter:blur(20px);
+  background:radial-gradient(circle,rgba(13,92,74,.10),rgba(201,168,76,.08) 45%,transparent 70%);
+}
+.hero .container{position:relative;z-index:1}
+.eyebrow{display:inline-block;font-size:.85rem;color:var(--emerald-800);font-weight:700;padding:7px 18px;border-radius:999px;border:1px solid rgba(201,168,76,.45);background:rgba(255,253,248,.8);margin-bottom:20px;box-shadow:0 4px 14px rgba(201,168,76,.12)}
+.hero h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:800;color:var(--emerald-950);line-height:1.25;margin-bottom:14px;letter-spacing:-.01em}
+.hero h1 span{color:var(--gold);font-weight:700}
+.hero .lead{color:var(--muted);max-width:680px;margin:0 auto 32px;font-size:clamp(1rem,2vw,1.15rem)}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--emerald-800),var(--emerald-600));color:#fff;padding:13px 32px;border-radius:999px;text-decoration:none;font-weight:600;box-shadow:0 10px 26px rgba(13,92,74,.24);transition:transform .22s,box-shadow .22s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(13,92,74,.32)}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.btn-outline{display:inline-block;background:var(--paper);color:var(--emerald-800);padding:13px 30px;border-radius:999px;border:1.5px solid rgba(13,92,74,.22);text-decoration:none;font-weight:600;margin-right:10px;transition:border-color .22s,transform .22s,box-shadow .22s}
+.btn-outline:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 22px rgba(10,61,50,.08)}
+
+/* بخش‌ها */
+.section{padding:70px 0;position:relative}
+.section.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+section[id]{scroll-margin-top:84px}
+.section-head{text-align:center;max-width:720px;margin:0 auto 40px}
+.section-title{font-size:clamp(1.5rem,3.6vw,2.05rem);font-weight:800;color:var(--emerald-900);margin-bottom:12px}
+.section-title::after{content:"";display:block;width:52px;height:3px;background:linear-gradient(90deg,var(--gold),var(--emerald-600));border-radius:2px;margin:14px auto 0}
+.section-sub{color:var(--muted);font-size:.98rem;margin-top:14px}
+
+/* جست‌وجو */
+.tools{max-width:600px;margin:0 auto 30px}
+.search-box{position:relative}
+.search-box input{width:100%;font-family:inherit;font-size:.95rem;padding:13px 46px 13px 16px;border-radius:999px;border:1.5px solid rgba(13,92,74,.18);background:var(--paper);color:var(--ink);outline:none;box-shadow:var(--shadow);transition:border-color .2s,box-shadow .2s}
+.search-box input::placeholder{color:var(--muted)}
+.search-box input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,168,76,.15)}
+.search-box .s-icon{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search-count{text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:20px;min-height:1.5em}
+
+/* کارت‌ها */
+.sites-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+.site-card{
+  position:relative;overflow:hidden;
+  background:var(--paper);border-radius:24px;padding:30px 26px;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;
+  display:flex;flex-direction:column;
+}
+.site-card::after{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:linear-gradient(90deg,var(--emerald-600),var(--gold),var(--emerald-600));opacity:0;transition:opacity .3s}
+.site-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:rgba(201,168,76,.5)}
+.site-card:hover::after{opacity:1}
+.site-card.hidden{display:none}
+.site-icon{
+  width:58px;height:58px;border-radius:17px;
+  background:linear-gradient(135deg,var(--emerald-800),var(--emerald-600));
+  color:var(--gold-light);display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:1.4rem;margin-bottom:18px;font-family:'Amiri',serif;
+  box-shadow:0 8px 18px rgba(13,92,74,.2);
+}
+.site-card.gold .site-icon{background:linear-gradient(135deg,var(--gold),#b38e32);color:var(--emerald-950);font-family:'Vazirmatn',sans-serif;box-shadow:0 8px 18px rgba(201,168,76,.3)}
+.site-card h3{font-size:1.2rem;color:var(--emerald-900);margin-bottom:8px;font-weight:700}
+.site-card p{color:var(--muted);font-size:.93rem;margin-bottom:16px;flex:1}
+.site-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.site-tags span{font-size:.73rem;font-weight:600;color:var(--emerald-800);background:var(--emerald-100);padding:3px 10px;border-radius:999px}
+.site-link{color:var(--emerald-800);text-decoration:none;font-weight:700;font-size:.92rem;transition:color .2s}
+.site-link:hover{color:var(--gold)}
+
+/* دکمهٔ بیشتر */
+.more-wrap{text-align:center;margin-top:34px}
+.more-btn{background:var(--paper);color:var(--emerald-800);padding:12px 30px;border-radius:999px;border:1.5px solid rgba(13,92,74,.22);font-family:inherit;font-weight:700;font-size:.94rem;cursor:pointer;box-shadow:var(--shadow);transition:border-color .22s,transform .22s,box-shadow .22s}
+.more-btn:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 22px rgba(10,61,50,.08)}
+.more-btn:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.more-btn[hidden]{display:none}
+
+/* بخش‌های دیگر */
+.about-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+.about-text h3{font-size:1.3rem;color:var(--emerald-900);margin-bottom:14px;font-weight:700}
+.about-text p{color:var(--muted);font-size:.96rem;margin-bottom:14px}
+.about-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--emerald-800),var(--emerald-600));
+  border-radius:26px;padding:44px 30px;color:#fff;text-align:center;
+  box-shadow:0 20px 50px rgba(13,92,74,.25);
+}
+.about-card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at top right,rgba(201,168,76,.25),transparent 55%)}
+.about-card .big{font-family:'Amiri',serif;font-size:2.6rem;font-weight:700;color:var(--gold-light);position:relative}
+.about-card .label{margin-top:10px;color:rgba(255,255,255,.9);position:relative}
+
+footer{background:var(--emerald-900);color:rgba(255,255,255,.72);padding:32px 0;text-align:center;font-size:.88rem;border-top:2px solid rgba(201,168,76,.25)}
+.counter-row{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-bottom:12px;font-size:.85rem}
+.counter-row .cnt{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(230,207,138,.22);color:var(--gold-light);font-weight:600}
+.counter-row .cnt b{color:#fff;font-size:1rem;font-weight:800}
+
+@media(max-width:720px){
+  .nav-toggle{display:flex;align-items:center;justify-content:center}
+  .nav nav{display:none;position:absolute;top:66px;right:0;left:0;flex-direction:column;background:var(--paper);padding:10px 16px;border-bottom:1px solid var(--line);box-shadow:0 12px 28px rgba(10,61,50,.12)}
+  .nav nav.open{display:flex}
+  .nav nav a{padding:10px 0;border-bottom:1px dashed var(--line)}
+  .nav nav a::after{display:none}
+  .about-grid{grid-template-columns:1fr;gap:30px}
+  .nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(247,244,236,.97)}
+  .hero::after{display:none}
+  .site-card:hover{transform:none;box-shadow:var(--shadow)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body>
 
 <header class="nav">
   <div class="container nav-inner">
-    <a class="brand" href="#top">
-      <span class="dot"></span> مؤمنون <span class="brand-sub">مرجع معارف اسلامی</span>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="منو" aria-expanded="false" aria-controls="mainNav">
-      <span class="bar"></span>
-    </button>
-    <nav id="mainNav" aria-label="منوی اصلی">
+    <a class="brand" href="#top"><span class="dot"></span> مؤمنون <span class="brand-sub">مرجع معارف اسلامی</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="منو"><span class="bar"></span></button>
+    <nav id="mainNav">
       <a href="#sites">بخش‌ها</a>
-      <a href="#look">در یک نگاه</a>
       <a href="#why">چرا مؤمنون؟</a>
     </nav>
   </div>
 </header>
 
-<section class="hero" id="top">
+<section class="hero">
   <div class="container">
-    <span class="eyebrow"><span class="gold-star">✦</span> مرجع معارف اسلامی</span>
+    <span class="eyebrow">✦ مرجع معارف اسلامی</span>
     <h1>مؤمنون <span>|</span> دریچه‌ای به معارف</h1>
-    <p class="lead">
-      مجموعه‌ای یکپارچه از سایت‌های معارف اسلامی؛ از اصول عقاید و سیرهٔ نبوی تا سبک زندگی اسلامی. یک آدرس، همهٔ بخش‌ها.
-    </p>
-    <div class="hero-actions">
-      <a href="#sites" class="btn">مشاهدهٔ بخش‌ها</a>
-      <a href="#why" class="btn-outline">دربارهٔ مؤمنون</a>
-    </div>
+    <p class="lead">مجموعه‌ای یکپارچه از سایت‌های معارف اسلامی؛ از اصول عقاید و سیرهٔ نبوی تا سبک زندگی اسلامی.</p>
+    <a href="#sites" class="btn">مشاهدهٔ بخش‌ها</a>
+    <a href="#why" class="btn-outline">دربارهٔ مؤمنون</a>
   </div>
 </section>
 
@@ -56,143 +203,67 @@
     <div class="tools">
       <div class="search-box">
         <span class="s-icon">🔍</span>
-        <input type="search" id="siteSearch" placeholder="جست‌وجوی موضوع… مثلاً: نماز، امامت، حدیث" aria-label="جست‌وجوی موضوعات">
+        <input type="search" id="siteSearch" placeholder="جست‌وجوی موضوع…">
       </div>
     </div>
-    <div class="search-count" id="searchCount" aria-live="polite"></div>
+    <div class="search-count" id="searchCount"></div>
 
     <div class="sites-grid" id="sitesGrid">
 
-      <!-- ═══ کارت‌های اصلی (همیشه دیده می‌شوند) ═══ -->
       <article class="site-card" data-keywords="اصول عقاید توحید عدل نبوت امامت معاد">
         <div class="site-icon">۱</div>
         <h3>اصول عقاید اسلامی</h3>
-        <p>پنج اصل بنیادین ایمان: توحید، عدل، نبوت، امامت و معاد؛ نقشهٔ راهی برای شناخت و آرامش دل.</p>
-        <div class="site-tags">
-          <span>توحید</span>
-          <span>عدل</span>
-          <span>نبوت</span>
-          <span>امامت</span>
-          <span>معاد</span>
-        </div>
-        <a class="site-link" href="topics/osoul.html">مشاهدهٔ سایت</a>
+        <p>پنج اصل بنیادین ایمان: توحید، عدل، نبوت، امامت و معاد.</p>
+        <div class="site-tags"><span>توحید</span><span>عدل</span><span>نبوت</span><span>امامت</span><span>معاد</span></div>
+        <a class="site-link" href="topics/osoul.html">مشاهدهٔ سایت ←</a>
       </article>
 
-      <article class="site-card gold" data-keywords="حضرت محمد مصطفی پیامبر سیره نبوی خط زمانی فضایل">
+      <article class="site-card gold" data-keywords="حضرت محمد مصطفی پیامبر سیره نبوی">
         <div class="site-icon">۲</div>
         <h3>حضرت محمد مصطفی (ص)</h3>
         <p>معرفی جامع و مستند پیامبر اکرم (ص): زندگانی، سیره، ویژگی‌ها و خط زمانی رسالت.</p>
-        <div class="site-tags">
-          <span>سیرهٔ نبوی</span>
-          <span>خط زمانی</span>
-          <span>فضایل</span>
-        </div>
-        <a class="site-link" href="topics/prophet.html">مشاهدهٔ سایت</a>
+        <div class="site-tags"><span>سیرهٔ نبوی</span><span>خط زمانی</span><span>فضایل</span></div>
+        <a class="site-link" href="topics/prophet.html">مشاهدهٔ سایت ←</a>
       </article>
 
-      <article class="site-card" data-keywords="مفاتیح الحیاه حدیث سبک زندگی جوادی آملی">
+      <article class="site-card" data-keywords="مفاتیح الحیاه حدیث سبک زندگی">
         <div class="site-icon">۳</div>
         <h3>مفاتیح الحیاه</h3>
-        <p>کتابی حدیثی دربارهٔ سبک زندگی اسلامی، اثر آیت‌الله جوادی آملی؛ گنجینه‌ای از بیش از شش هزار روایت.</p>
-        <div class="site-tags">
-          <span>حدیث</span>
-          <span>سبک زندگی</span>
-          <span>پنج محور</span>
-        </div>
-        <a class="site-link" href="topics/mafatih.html">مشاهدهٔ سایت</a>
+        <p>کتابی حدیثی دربارهٔ سبک زندگی اسلامی، اثر آیت‌الله جوادی آملی.</p>
+        <div class="site-tags"><span>حدیث</span><span>سبک زندگی</span><span>پنج محور</span></div>
+        <a class="site-link" href="topics/mafatih.html">مشاهدهٔ سایت ←</a>
       </article>
-
-      <!-- ═══════════ محل افزودن موضوعات جدید ═══════════
-      برای افزودن موضوع جدید، این بلوک را کپی کن و مقادیرش را عوض کن:
-
-      <article class="site-card extra" data-keywords="کلیدواژه‌ها با فاصله">
-        <div class="site-icon">۴</div>
-        <h3>عنوان موضوع جدید</h3>
-        <p>توضیح کوتاه.</p>
-        <div class="site-tags">
-          <span>برچسب ۱</span>
-          <span>برچسب ۲</span>
-        </div>
-        <a class="site-link" href="topics/file-name.html">مشاهدهٔ سایت</a>
-      </article>
-
-      ═════════════════════════════════════════════════ -->
 
       <article class="site-card extra gold" data-keywords="قرآن تفسیر سوره آیات">
         <div class="site-icon">۴</div>
         <h3>قرآن کریم</h3>
-        <p>آشنایی با قرآن، سوره‌ها، تفسیر و معارف وحیانی؛ چراغی برای هدایت بشر.</p>
-        <div class="site-tags">
-          <span>تفسیر</span>
-          <span>سوره‌ها</span>
-          <span>آیات</span>
-        </div>
-        <a class="site-link" href="topics/quran.html">مشاهدهٔ سایت</a>
+        <p>آشنایی با قرآن، سوره‌ها، تفسیر و معارف وحیانی.</p>
+        <div class="site-tags"><span>تفسیر</span><span>سوره‌ها</span><span>آیات</span></div>
+        <a class="site-link" href="topics/quran.html">مشاهدهٔ سایت ←</a>
       </article>
 
-      <article class="site-card extra" data-keywords="نهج البلاغه امیرالمؤمنین علی حکمت خطبه">
+      <article class="site-card extra" data-keywords="نهج البلاغه امیرالمؤمنین علی حکمت">
         <div class="site-icon">۵</div>
         <h3>نهج البلاغه</h3>
-        <p>گزیده‌ای از سخنان امیرالمؤمنین علی (ع): خطبه‌ها، نامه‌ها و حکمت‌ها.</p>
-        <div class="site-tags">
-          <span>حکمت</span>
-          <span>خطبه</span>
-          <span>نامه</span>
-        </div>
-        <a class="site-link" href="topics/nahj.html">مشاهدهٔ سایت</a>
+        <p>گزیده‌ای از سخنان امیرالمؤمنین علی (ع).</p>
+        <div class="site-tags"><span>حکمت</span><span>خطبه</span><span>نامه</span></div>
+        <a class="site-link" href="topics/nahj.html">مشاهدهٔ سایت ←</a>
       </article>
 
       <article class="site-card extra gold" data-keywords="صحیفه سجادیه دعا امام سجاد">
         <div class="site-icon">۶</div>
         <h3>صحیفهٔ سجادیه</h3>
-        <p>مجموعه‌ای از دعاها و نیایش‌های امام سجاد (ع)؛ زبور آل‌محمد (ص).</p>
-        <div class="site-tags">
-          <span>دعا</span>
-          <span>نیایش</span>
-          <span>معنویت</span>
-        </div>
-        <a class="site-link" href="topics/sajadieh.html">مشاهدهٔ سایت</a>
+        <p>مجموعه‌ای از دعاها و نیایش‌های امام سجاد (ع).</p>
+        <div class="site-tags"><span>دعا</span><span>نیایش</span><span>معنویت</span></div>
+        <a class="site-link" href="topics/sajadieh.html">مشاهدهٔ سایت ←</a>
       </article>
 
     </div>
 
     <div class="more-wrap">
-      <button class="more-btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="sitesGrid">
+      <button class="more-btn" id="moreBtn" type="button">
         <span class="more-label">مشاهدهٔ بیشتر</span>
-        <span class="arrow">▾</span>
       </button>
-    </div>
-  </div>
-</section>
-
-<section class="navy-section" id="look">
-  <div class="container">
-    <div class="section-head">
-      <h2 class="section-title">مؤمنون در یک نگاه</h2>
-      <p class="section-sub">چهار ویژگی که مؤمنون را به یک مرجع منسجم و قابل اعتماد تبدیل می‌کند.</p>
-    </div>
-
-    <div class="navy-grid">
-      <article class="navy-card">
-        <div class="badge">۱</div>
-        <h3>یک آدرس، همه‌چیز</h3>
-        <p>به‌جای چند لینک پراکنده، از یک نقطهٔ واحد به همهٔ بخش‌ها دسترسی داری.</p>
-      </article>
-      <article class="navy-card">
-        <div class="badge">۲</div>
-        <h3>هویت بصری واحد</h3>
-        <p>همهٔ بخش‌ها با یک تم واحد زمردی–طلایی طراحی شده‌اند تا تجربه‌ای یکدست داشته باشی.</p>
-      </article>
-      <article class="navy-card">
-        <div class="badge">۳</div>
-        <h3>سبک روی موبایل</h3>
-        <p>بهینه‌شده برای گوشی؛ بدون افکت سنگین، بدون هنگ، سریع و روان.</p>
-      </article>
-      <article class="navy-card">
-        <div class="badge">۴</div>
-        <h3>قابل توسعه</h3>
-        <p>هر بخش جدیدی که ساخته شود، به‌راحتی به همین صفحه اضافه می‌شود.</p>
-      </article>
     </div>
   </div>
 </section>
@@ -203,18 +274,11 @@
       <h2 class="section-title">چرا مؤمنون؟</h2>
       <p class="section-sub">هدف ما، ساختن یک دریچهٔ ساده، تمیز و قابل اعتماد به معارف اسلامی است.</p>
     </div>
-
     <div class="about-grid">
       <div class="about-text">
         <h3>یک مجموعهٔ منسجم</h3>
-        <p>مؤمنون یک پورتال است؛ پورتالی که چند سایت مستقل را زیر یک هویت بصری واحد و یک آدرس واحد گرد هم می‌آورد. این‌طوری هم مدیریت برای ما آسان‌تر است، هم تجربهٔ کاربری برای شما.</p>
+        <p>مؤمنون یک پورتال است؛ پورتالی که چند سایت مستقل را زیر یک هویت بصری واحد و یک آدرس واحد گرد هم می‌آورد.</p>
         <p>هر بخش از مؤمنون یک سایت مستقل است که می‌تواند به‌تنهایی هم کار کند، اما در کنار بقیه، یک مجموعهٔ کامل از معارف اسلامی را شکل می‌دهد.</p>
-        <ul class="about-list">
-          <li>دسترسی سریع و آسان به همهٔ بخش‌ها</li>
-          <li>طراحی سبک و بهینه برای موبایل</li>
-          <li>هویت بصری یکدست و آرام</li>
-          <li>قابل توسعه با بخش‌های جدید</li>
-        </ul>
       </div>
       <div class="about-card">
         <div class="big">مؤمنون</div>
@@ -226,14 +290,104 @@
 
 <footer>
   <div class="container">
-    <div class="counter-row" aria-live="polite">
-      <span class="cnt" title="تعداد بازدیدکنندگان یکتا">👁 بازدیدکنندگان: <b id="visitorsCount">—</b></span>
-      <span class="cnt" title="تعداد کل بازدیدها">📊 کل بازدیدها: <b id="visitsCount">—</b></span>
+    <div class="counter-row">
+      <span class="cnt">👁 بازدیدکنندگان: <b id="visitorsCount">—</b></span>
+      <span class="cnt">📊 کل بازدیدها: <b id="visitsCount">—</b></span>
     </div>
-    <div class="footer-note">این وب‌سایت یک صفحهٔ ایستا است و روی GitHub Pages میزبانی می‌شود.</div>
+    <div>این وب‌سایت یک صفحهٔ ایستا است و روی GitHub Pages میزبانی می‌شود.</div>
   </div>
 </footer>
 
-<script src="app.js" defer></script>
+<script>
+(function(){
+  'use strict';
+
+  /* منوی موبایل */
+  var toggle = document.getElementById('navToggle');
+  var nav = document.getElementById('mainNav');
+  toggle.addEventListener('click', function(){
+    nav.classList.toggle('open');
+  });
+
+  /* مشاهدهٔ بیشتر */
+  var moreBtn = document.getElementById('moreBtn');
+  var label = moreBtn.querySelector('.more-label');
+  var extras = document.querySelectorAll('.site-card.extra');
+  var isOpen = false;
+
+  function setOpen(state){
+    isOpen = state;
+    extras.forEach(function(el){
+      if(state) el.classList.remove('hidden');
+      else el.classList.add('hidden');
+    });
+    label.textContent = state ? 'مشاهدهٔ کمتر' : 'مشاهدهٔ بیشتر';
+  }
+  setOpen(false);
+
+  moreBtn.addEventListener('click', function(){
+    setOpen(!isOpen);
+  });
+
+  /* جست‌وجو */
+  var searchInput = document.getElementById('siteSearch');
+  var searchCount = document.getElementById('searchCount');
+  searchInput.addEventListener('input', function(){
+    var q = searchInput.value.trim().toLowerCase();
+    var all = document.querySelectorAll('.site-card');
+    var visible = 0;
+
+    if(!q){
+      setOpen(false);
+      searchCount.textContent = '';
+      moreBtn.hidden = false;
+      return;
+    }
+
+    all.forEach(function(el){
+      var kw = (el.getAttribute('data-keywords') || '').toLowerCase();
+      var text = (el.textContent || '').toLowerCase();
+      if(kw.indexOf(q) !== -1 || text.indexOf(q) !== -1){
+        el.classList.remove('hidden');
+        visible++;
+      } else {
+        el.classList.add('hidden');
+      }
+    });
+    moreBtn.hidden = true;
+    searchCount.textContent = visible === 0 ? 'نتیجه‌ای یافت نشد.' : visible + ' بخش پیدا شد.';
+  });
+
+  /* شمارندهٔ بازدید */
+  function setCount(id, val){
+    var el = document.getElementById(id);
+    if(el && typeof val === 'number') el.textContent = val.toLocaleString('fa-IR');
+  }
+
+  var API = 'https://api.counterapi.dev/v1/mrbm133/momenoon';
+  fetch(API + '/visits/up')
+    .then(function(r){ return r.json(); })
+    .then(function(d){ setCount('visitsCount', d && d.count); })
+    .catch(function(){});
+
+  var KEY = 'momenoon_seen';
+  var seen = false;
+  try { seen = !!localStorage.getItem(KEY); } catch(e){}
+  if(!seen){
+    fetch(API + '/visitors/up')
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        setCount('visitorsCount', d && d.count);
+        try { localStorage.setItem(KEY, '1'); } catch(e){}
+      })
+      .catch(function(){});
+  } else {
+    fetch(API + '/visitors')
+      .then(function(r){ return r.json(); })
+      .then(function(d){ setCount('visitorsCount', d && d.count); })
+      .catch(function(){});
+  }
+})();
+</script>
 </body>
 </html>
